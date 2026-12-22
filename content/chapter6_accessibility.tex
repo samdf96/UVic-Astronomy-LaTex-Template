@@ -1,0 +1,34 @@
+\chapter{Accessibility}
+\label{ch:accessibility}
+
+An \emph{accessible} PDF contains, alongside the visible pages, a description of the document's structure (headings, paragraphs, lists, tables, figures with alternative text, and mathematics), so that screen readers and other assistive technology can present it in a sensible order. Such a PDF is called \emph{tagged}, and the international standards for accessible PDF are PDF/UA-1 and, since 2024, PDF/UA-2. UVic currently asks only that a thesis be Unicode compliant, which this template already ensures (Section~\ref{sec:submitting}); a tagged PDF is not required. This chapter describes where \LaTeX\ stands, for students who want to know more.
+
+\section{The \LaTeX\ Tagged PDF Project}
+\label{sec:tagged-pdf}
+
+The \LaTeX\ Project team is in the middle of a multi-year project to make \LaTeX\ produce tagged, accessible PDF automatically, without any manual post-processing~\citep{Mittelbach2024}. A document opts in with a single declaration on the very first line, before \cmd{documentclass}:
+\begin{lstlisting}[language=TeX]
+\DocumentMetadata{tagging=on}
+\documentclass{...}
+\end{lstlisting}
+In 2024, a prototype could already produce documents that meet PDF/UA-2, and since 2026 this includes mathematics, which is stored in the PDF both as \LaTeX\ source and as MathML. Each \LaTeX\ release extends the coverage; the November 2026 release (\LaTeX\ 2026-11-01) devotes more than six pages of its release notes to accessibility. The project's website, \url{https://latex3.github.io/tagging-project/}, has the documentation and the latest news.
+
+\section{Package Compatibility}
+\label{sec:tagging-packages}
+
+The main limitation is that tagging must be supported by every package a document uses, and many packages are not yet compatible. The project keeps a list of about 2250 packages, of which roughly half are compatible, at \url{https://latex3.github.io/tagging-project/tagging-status/}. Table~\ref{tab:tagging-status} gives the status of the packages loaded by this class and used in this document, as of the 2026-11-01 release. Several packages that the class relies on, most importantly \texttt{caption}, \texttt{subcaption} and \texttt{tipa} (used for the territorial acknowledgement under pdf\LaTeX), are not yet compatible. For that reason the template does not offer tagging yet: \cmd{DocumentMetadata}\texttt{\{tagging=on\}} will not produce a fully tagged thesis. As the remaining packages become compatible, this will change; check the list above for the current status.
+
+\begin{table}[htbp]
+    \centering
+    \caption[Tagging status of the packages used by the template]{Tagging status of the packages loaded by the class and used in this document, from the \LaTeX\ Project's tagging status list as of the 2026-11-01 release.}
+    \label{tab:tagging-status}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Status & Packages \\
+        \midrule
+        Compatible & \texttt{book}, \texttt{geometry}, \texttt{setspace}, \texttt{fancyhdr}, \texttt{tocloft}, \texttt{graphicx}, \texttt{xcolor}, \texttt{natbib}, \texttt{varioref}, \texttt{xurl}, \texttt{tabularx}, \texttt{longtable}, \texttt{xltabular}, \texttt{booktabs}, \texttt{pdflscape}, \texttt{siunitx} \\
+        Partially compatible & \texttt{amsmath}, \texttt{amsthm}, \texttt{hyperref}, \texttt{sectsty}, \texttt{wasysym}, \texttt{biblatex}, \texttt{listings}, \texttt{cleveref}, \texttt{acronym}, \texttt{showkeys} and \texttt{changebar} (draft mode) \\
+        Not yet compatible & \texttt{caption}, \texttt{subcaption}, \texttt{tipa}, \texttt{notoccite}, \texttt{adjustbox}, \texttt{pdfpages}, \texttt{multirow}, \texttt{threeparttable}, \texttt{threeparttablex}, \texttt{lineno} and \texttt{todonotes} (draft mode) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
